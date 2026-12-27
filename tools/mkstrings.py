@@ -8,7 +8,7 @@ import glob
 import os
 import re
 
-LANGUAGES = ("de", "pl", "ar", "fi")  # The order of i18n_languages.
+LANGUAGES = ("de", "pl", "ar", "fi", "es")  # The order of i18n_languages.
 CALLS = re.compile(r'\b(?:set_step|set_step_without_incr|set_overall_text|N_)\(\s*"((?:[^"\\]|\\.)*)"')
 
 os.chdir(os.path.join(os.path.dirname(__file__), ".."))

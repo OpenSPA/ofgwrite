@@ -23,7 +23,7 @@ msgid "Check only, nothing is written"
 msgstr "Solo comprobación, no se escribe nada"
 
 msgid "Do not switch off the receiver"
-msgstr "No apague el receptor"
+msgstr "No desconecte el receptor"
 
 #, c-format
 msgid "Restart in %d s"
@@ -37,13 +37,13 @@ msgid "Writing ext4 kernel"
 msgstr "Escribiendo kernel ext4"
 
 msgid "Deleting rootfs"
-msgstr "Borrando rootfs"
+msgstr "Eliminando rootfs"
 
 msgid "Extracting rootfs"
 msgstr "Extrayendo rootfs"
 
 msgid "Erasing kernel"
-msgstr "Borrando kernel"
+msgstr "Eliminando kernel"
 
 msgid "Writing kernel"
 msgstr "Escribiendo kernel"
@@ -52,7 +52,7 @@ msgid "Copying rootfs"
 msgstr "Copiando rootfs"
 
 msgid "Erasing rootfs"
-msgstr "Borrando rootfs"
+msgstr "Eliminando rootfs"
 
 msgid "Writing rootfs"
 msgstr "Escribiendo rootfs"
