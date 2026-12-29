@@ -40,11 +40,11 @@ static void enigma2_language(char *locale, size_t size)
 	if (!strcmp(brand, "Atto.TV"))
 		snprintf(locale, size, "pt_BR");
 	else if (!strcmp(brand, "Zgemma"))
-		snprintf(locale, size, "es_ES");
+		snprintf(locale, size, "en_US");
 	else if (!strcmp(brand, "Beyonwiz"))
 		snprintf(locale, size, "en_AU");
 	else
-		snprintf(locale, size, "es_ES");
+		snprintf(locale, size, "de_DE");
 }
 
 void i18n_init(const char *language)
