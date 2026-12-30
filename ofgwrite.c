@@ -1748,7 +1748,7 @@ int check_device_size()
 	unsigned long long devsize = 0;
 	int fd = 0;
 	// check kernel
-	if (found_kernel_device && kernel_filename[0] != '\0' && kernel_flash_mode == TARBZ2 && (strcmp(kexec_mode, "1") != 0))
+	if (flash_kernel && found_kernel_device && kernel_filename[0] != '\0' && kernel_flash_mode == TARBZ2 && (strcmp(kexec_mode, "1") != 0))
 	{
 		fd = open(kernel_device, O_RDONLY);
 		if (fd <= 0)
