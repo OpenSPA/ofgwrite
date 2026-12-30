@@ -81,6 +81,12 @@ OBJ_LVGL = $(SRC_LVGL:.c=.o)
 override CFLAGS += -Iinclude -Ilib/lvgl -DLV_CONF_INCLUDE_SIMPLE -ffunction-sections -fdata-sections
 OBJ_BUSYBOX = $(SRC_BUSYBOX:.c=.o)
 
+# Receivers with another system (Android) in the eMMC: write only the rootfs of a slot, on a card, on a stick or in the
+# partition of the eMMC with this name. The automatic search would take the partitions of the other system.
+ifdef SLOTS_PARTITION
+override CFLAGS += -DSLOTS_PARTITION='"$(SLOTS_PARTITION)"'
+endif
+
 OUT = ofgwrite_bin
 
 LDFLAGS= -Llib -lmtd -lssl -lcrypto -latomic -lm -static -Wl,--gc-sections

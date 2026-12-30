@@ -18,6 +18,10 @@ window, and its texts are po/*.po, which tools/mkstrings.py turns into i18n_stri
 files after pivot_root. `make fbdemo` builds ofgwrite_fbdemo, which shows the
 window without flashing: `ofgwrite_fbdemo [--lang=xx] [--dim] progress|check|error|success [seconds]`.
 
+`make SLOTS_PARTITION=name` is for receivers with another system (Android) in the eMMC. Such an ofgwrite writes only
+the rootfs of a slot (-r with the partition and -m), on a card, on a stick or in the partition of the eMMC with this
+name. It finds the running slot itself.
+
 Warning:  
 Run the program once with -n parameter and check whether mtd partitions   
 are recognized properly. If not, don't use this tool!!!

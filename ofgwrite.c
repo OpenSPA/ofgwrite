@@ -670,6 +670,78 @@ int read_args(int argc, char *argv[])
 	return 1;
 }
 
+#ifdef SLOTS_PARTITION
+/* See the Makefile. The slot of the running system, 0 if it does not run from one. */
+static int running_slot(void)
+{
+	char line[4096], root[1024], mountpoint[1024];
+	int slot = 0, length;
+	FILE *f = fopen("/proc/self/mountinfo", "r");
+
+	if (!f)
+		return 0;
+	while (fgets(line, sizeof(line), f))
+	{
+		if (sscanf(line, "%*u %*u %*u:%*u %1023s %1023s", root, mountpoint) != 2 || strcmp(mountpoint, "/"))
+			continue;
+		length = 0;
+		if (sscanf(root, "/linuxrootfs%d%n", &slot, &length) != 1 || root[length] || slot < 1)
+			slot = 0;
+	}
+	fclose(f);
+	return slot;
+}
+
+static int is_slots_partition(const char *device)
+{
+	char path[64], line[256];
+	int disk, partition, length = 0, found = 0;
+	FILE *f;
+
+	sscanf(device, "sd%*[a-z]%*[0-9]%n", &length);
+	if (length && !device[length])
+		return 1;
+	length = 0;
+	if (sscanf(device, "mmcblk%dp%d%n", &disk, &partition, &length) != 2 || device[length])
+		return 0;
+	if (disk > 0)
+		return 1;
+	snprintf(path, sizeof(path), "/sys/class/block/mmcblk0p%d/uevent", partition);
+	f = fopen(path, "r");
+	if (!f)
+		return 0;
+	while (fgets(line, sizeof(line), f))
+		if (!strcmp(line, "PARTNAME=" SLOTS_PARTITION "\n"))
+			found = 1;
+	fclose(f);
+	return found;
+}
+
+static int check_slots_only(void)
+{
+	const char *error = NULL;
+	int running = running_slot();
+
+	if (flash_kernel || android || user_slotname || rootsubdir_check)
+		error = "Only the rootfs of a slot can be flashed on this receiver";
+	else if (!user_rootfs || !is_slots_partition(rootfs_device_arg))
+		error = "-r with the partition of the slots is needed on this receiver";
+	else if (multiboot_partition < 1)
+		error = "-m with the slot is needed on this receiver";
+	else if (!running || (user_currentslotcode && currentslotcode != running))
+		error = "-c is not the running slot";
+	if (error)
+	{
+		my_printf("Error: %s\n", error);
+		return 0;
+	}
+	/* Without it the partition would count as one without slots, all of them would be deleted. */
+	currentslotcode = running;
+	user_currentslotcode = 1;
+	return 1;
+}
+#endif
+
 int read_mtd_file()
 {
 	FILE* f;
@@ -1853,6 +1925,10 @@ int main(int argc, char *argv[])
 		printUsage();
 		return EXIT_FAILURE;
 	}
+#ifdef SLOTS_PARTITION
+	if (!check_slots_only())
+		return EXIT_FAILURE;
+#endif
 
 	// set rootfs type and more
 	if (!readProcMounts())
